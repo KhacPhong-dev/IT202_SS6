@@ -1,9 +1,5 @@
-select 
-    hotel_id,
-    count(*) as total_completed,
-    avg(total_price) as avg_price
-from Bookings
-where status = 'COMPLETED'
-group by hotel_id
-having count(*) >= 50
-and avg(total_price) > 3000000;
+select r.room_id, r.room_name
+from Rooms r
+left join Bookings b
+on r.room_id = b.room_id
+where b.room_id is null;
